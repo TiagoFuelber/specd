@@ -64,6 +64,8 @@ const GITIGNORE_ENTRIES = [
   // .bak sidecar is transient local churn — ignore the sidecar, not the ledger.
   "specd_decisions.json.bak",
   "specd_loop_events.jsonl",
+  // Per-cycle audit evidence artifact — regenerated each run, not committed.
+  "specd_audit_report.md",
   ".specd-loop.log",
   ".specd-loop.log.*",
   ".specd-loop.pid",

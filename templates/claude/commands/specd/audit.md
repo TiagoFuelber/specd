@@ -116,6 +116,30 @@ The loop's only memory is what audit writes here. After Steps 1–3, distill eac
 
 `lessons.js` is idempotent on `(spec, text)`, so re-running audit won't duplicate a lesson. **A clean audit records nothing** — no defect, no lesson.
 
+### Step 5 — write the evidence report
+
+Audit writes *findings*, but findings alone don't let anyone audit the auditor. Write a durable evidence artifact to `specd_audit_report.md` (overwrite — it's the latest-audit snapshot, gitignored) so a human can diff what actually passed across runs:
+
+```markdown
+# specd audit report — <ISO timestamp>
+
+## <spec>
+| behavior | spec-defined outcome | test assertion (file:line) | pass/fail | precision |
+| --- | --- | --- | --- | --- |
+| 1 (title) | <outcome> | <field asserted> | ✓ | covered |
+| 2 (title) | <outcome> | exit only | ✓ | ⚠ gap → review-<id> |
+
+### Discrimination sensor
+| behavior | fault injected | killed? |
+| --- | --- | --- |
+| 1 | `>=` → `>` | ✓ killed |
+| 2 | drop branch | ✗ SURVIVED → worklist-<id> |
+
+**AUDIT_CLEAN: <true|false>**
+```
+
+Include the precision table (Step 2), the mutation results (Step 3, injected/killed/survived), and the per-spec `AUDIT_CLEAN` verdict. The orchestrator's loop writes its own mechanical version of this file each cycle; your richer version (with the sensor results it can't produce) supersedes it when you run audit interactively.
+
 ## Hard rules
 
 - Do NOT commit. Audit writes findings/items/lessons, never code.

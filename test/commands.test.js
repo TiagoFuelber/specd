@@ -106,6 +106,7 @@ describe("init", () => {
     expect(gitignore).toContain(".specd-loop.log");
     expect(gitignore).toContain(".specd-loop.pid");
     expect(gitignore).toContain("specd_loop_events.jsonl");
+    expect(gitignore).toContain("specd_audit_report.md");
     expect(gitignore).toContain(".specd-approvals/");
   });
 
