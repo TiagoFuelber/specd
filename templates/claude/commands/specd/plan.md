@@ -11,6 +11,10 @@ argument-hint: [spec-name]
 
 !`if [ -n "$1" ]; then node .claude/scripts/worklist.js list --spec "$1" 2>&1; else echo "(no spec name passed; we will discuss what to plan)"; fi`
 
+# Confirmed lessons from past audits (respect these when drafting)
+
+!`if [ -n "$1" ]; then node .claude/scripts/lessons.js list --spec "$1" --status confirmed 2>&1 | head -40; else node .claude/scripts/lessons.js list --status confirmed 2>&1 | head -40; fi`
+
 # Instructions to the agent
 
 You are running the **plan** phase of the spec-driven loop. The system has a strict spec format and deterministic validators that gate every step. Trust the validators; they are the spec for what "good" means.
@@ -49,7 +53,7 @@ You are running the **plan** phase of the spec-driven loop. The system has a str
 
 1. **Understand.** Ask clarifying questions until the feature, user, and edge cases are clear. Do not write anything yet.
 
-2. **Draft the spec.** Create or update `specs/<spec-name>.md` using the format above. Behaviors must be discrete and individually testable.
+2. **Draft the spec.** Create or update `specs/<spec-name>.md` using the format above. Behaviors must be discrete and individually testable. Honor the **confirmed lessons** shown above — if a past audit learned that a behavior needs a precise assertion (e.g. exact `stdout`, not just `exit`), write that Test tightly from the start instead of re-earning the lesson.
 
 3. **Validate structurally:**
    `node .claude/scripts/specs.js validate <spec-name>`

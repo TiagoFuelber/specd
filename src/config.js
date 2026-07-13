@@ -11,6 +11,7 @@ export const FRAMEWORK_OWNED = [
   ".claude/scripts/worklist.js",
   ".claude/scripts/review.js",
   ".claude/scripts/specs.js",
+  ".claude/scripts/lessons.js",
   ".claude/scripts/specd-loop.mjs",
 ];
 
@@ -22,6 +23,7 @@ export const SCAFFOLD = [
   "specs/example-spec.md",
   "specd_work_list.json",
   "specd_review.json",
+  "specd_lessons.json",
 ];
 
 /**

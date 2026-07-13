@@ -58,6 +58,8 @@ const GITIGNORE_ENTRIES = [
   "specd_work_list.json.bak",
   "specd_review.json",
   "specd_review.json.bak",
+  "specd_lessons.json",
+  "specd_lessons.json.bak",
   "specd_loop_events.jsonl",
   ".specd-loop.log",
   ".specd-loop.log.*",

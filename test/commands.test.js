@@ -44,8 +44,10 @@ describe("init", () => {
     expect(existsSync(join(tmp, "PROJECT.md"))).toBe(true);
     expect(existsSync(join(tmp, "specs/README.md"))).toBe(true);
     expect(existsSync(join(tmp, "specs/example-spec.md"))).toBe(true);
+    expect(existsSync(join(tmp, ".claude/scripts/lessons.js"))).toBe(true);
     expect(existsSync(join(tmp, "specd_work_list.json"))).toBe(true);
     expect(existsSync(join(tmp, "specd_review.json"))).toBe(true);
+    expect(existsSync(join(tmp, "specd_lessons.json"))).toBe(true);
   });
 
   it("does NOT create retired files", () => {
@@ -92,6 +94,7 @@ describe("init", () => {
     const gitignore = readFileSync(join(tmp, ".gitignore"), "utf-8");
     expect(gitignore).toContain("specd_work_list.json");
     expect(gitignore).toContain("specd_review.json");
+    expect(gitignore).toContain("specd_lessons.json");
     expect(gitignore).toContain(".specd-loop.log");
     expect(gitignore).toContain(".specd-loop.pid");
     expect(gitignore).toContain("specd_loop_events.jsonl");
