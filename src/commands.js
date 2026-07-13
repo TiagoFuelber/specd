@@ -60,6 +60,9 @@ const GITIGNORE_ENTRIES = [
   "specd_review.json.bak",
   "specd_lessons.json",
   "specd_lessons.json.bak",
+  // The decisions LEDGER itself is committed (durable architectural memory), but its
+  // .bak sidecar is transient local churn — ignore the sidecar, not the ledger.
+  "specd_decisions.json.bak",
   "specd_loop_events.jsonl",
   ".specd-loop.log",
   ".specd-loop.log.*",

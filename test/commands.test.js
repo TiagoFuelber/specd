@@ -45,9 +45,11 @@ describe("init", () => {
     expect(existsSync(join(tmp, "specs/README.md"))).toBe(true);
     expect(existsSync(join(tmp, "specs/example-spec.md"))).toBe(true);
     expect(existsSync(join(tmp, ".claude/scripts/lessons.js"))).toBe(true);
+    expect(existsSync(join(tmp, ".claude/scripts/decisions.js"))).toBe(true);
     expect(existsSync(join(tmp, "specd_work_list.json"))).toBe(true);
     expect(existsSync(join(tmp, "specd_review.json"))).toBe(true);
     expect(existsSync(join(tmp, "specd_lessons.json"))).toBe(true);
+    expect(existsSync(join(tmp, "specd_decisions.json"))).toBe(true);
   });
 
   it("does NOT create retired files", () => {
@@ -95,6 +97,12 @@ describe("init", () => {
     expect(gitignore).toContain("specd_work_list.json");
     expect(gitignore).toContain("specd_review.json");
     expect(gitignore).toContain("specd_lessons.json");
+    // Decisions are committed project knowledge — the LEDGER must NOT be gitignored,
+    // but its transient .bak sidecar must be. Line-precise so ".bak" doesn't satisfy
+    // a substring check for the ledger.
+    const gitignoreLines = gitignore.split("\n");
+    expect(gitignoreLines).not.toContain("specd_decisions.json");
+    expect(gitignoreLines).toContain("specd_decisions.json.bak");
     expect(gitignore).toContain(".specd-loop.log");
     expect(gitignore).toContain(".specd-loop.pid");
     expect(gitignore).toContain("specd_loop_events.jsonl");
@@ -183,6 +191,29 @@ describe("update", () => {
     const after = JSON.parse(readFileSync(path, "utf-8"));
     expect(after.items).toHaveLength(1);
     expect(after.items[0].id).toBe("user-1");
+  });
+
+  it("never clobbers the committed decisions ledger on update (durable memory)", () => {
+    const path = join(tmp, "specd_decisions.json");
+    const ledger = {
+      decisions: [
+        {
+          id: "AD-1",
+          title: "t",
+          context: "",
+          decision: "d",
+          spec: null,
+          status: "active",
+          superseded_by: null,
+          created: "2026-01-01T00:00:00.000Z",
+        },
+      ],
+    };
+    writeFileSync(path, JSON.stringify(ledger, null, 2));
+    update(tmp, TEMPLATES_DIR);
+    const after = JSON.parse(readFileSync(path, "utf-8"));
+    expect(after.decisions).toHaveLength(1);
+    expect(after.decisions[0].id).toBe("AD-1");
   });
 
   it("deletes files in REMOVED list", () => {

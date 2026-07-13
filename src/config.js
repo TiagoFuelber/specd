@@ -12,6 +12,7 @@ export const FRAMEWORK_OWNED = [
   ".claude/scripts/review.js",
   ".claude/scripts/specs.js",
   ".claude/scripts/lessons.js",
+  ".claude/scripts/decisions.js",
   ".claude/scripts/specd-loop.mjs",
 ];
 
@@ -24,6 +25,9 @@ export const SCAFFOLD = [
   "specd_work_list.json",
   "specd_review.json",
   "specd_lessons.json",
+  // Architectural decision ledger (AD-NNN). Unlike the other state files this is
+  // COMMITTED project knowledge — deliberately NOT added to the gitignore list.
+  "specd_decisions.json",
 ];
 
 /**

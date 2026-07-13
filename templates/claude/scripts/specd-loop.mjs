@@ -500,6 +500,7 @@ Hard rules — violating these means the run is rejected:
 - Do NOT commit secrets (.env, *.pem, id_*, *.key, ~/.aws, ~/.ssh) or any file outside the project's source tree.
 - Do NOT spawn nested 'claude --bg' or 'claude -p' calls. You are a single worker, not an orchestrator.
 - Do NOT modify worklist, review, or approval state files; the orchestrator handles those.
+- Do NOT weaken, loosen, or delete any Behavior 'Test:' in specs/ to make your work pass. The Test encodes the spec's acceptance criterion; the runner decides pass/fail. If a Test looks wrong, do NOT edit it — end with "failed" and say why, so a human resolves it.
 - Do NOT make network calls to hosts you weren't explicitly asked to (no exfil curl/wget/wgetlike to third parties).`;
 }
 
